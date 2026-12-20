@@ -72,9 +72,17 @@ app.get("/api/events/:id", (req, res) => {
 app.post("/api/events", (req, res) => {
   const { name, description, eventDate, eventTime, capacity, imageUrl } = req.body
 
-  if (!name || !description || !eventDate || !eventTime || !Number.isInteger(capacity) || capacity < 1) {
-    return res.status(400).json({ error: "Valid event details are required" })
-  }
+  if (
+  typeof name !== "string" || !name.trim() ||
+  typeof description !== "string" || !description.trim() ||
+  typeof eventDate !== "string" || !eventDate.trim() ||
+  typeof eventTime !== "string" || !eventTime.trim() ||
+  !Number.isInteger(capacity) || capacity < 1
+) {
+  return res.status(400).json({
+    error: "Name, description, date, time and a positive integer capacity are required"
+  })
+}
 
   const sql = `
     INSERT INTO events (name, description, eventDate, eventTime, capacity, imageUrl)
@@ -111,9 +119,17 @@ app.post("/api/events", (req, res) => {
 app.put("/api/events/:id", (req, res) => {
   const { name, description, eventDate, eventTime, capacity, imageUrl, status } = req.body
 
-  if (!name || !description || !eventDate || !eventTime || !Number.isInteger(capacity) || capacity < 1) {
-    return res.status(400).json({ error: "Valid event details are required" })
-  }
+  if (
+  typeof name !== "string" || !name.trim() ||
+  typeof description !== "string" || !description.trim() ||
+  typeof eventDate !== "string" || !eventDate.trim() ||
+  typeof eventTime !== "string" || !eventTime.trim() ||
+  !Number.isInteger(capacity) || capacity < 1
+) {
+  return res.status(400).json({
+    error: "Name, description, date, time and a positive integer capacity are required"
+  })
+}
 
   const sql = `
     UPDATE events
