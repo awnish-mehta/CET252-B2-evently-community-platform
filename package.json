@@ -1,0 +1,20 @@
+{
+  "name": "cet252-events-api",
+  "version": "1.0.0",
+  "description": "CET252 Events CRUD API using Express and SQLite",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "docs": "apidoc -i src -o ../APIDOC"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "apidoc": "^1.2.0",
+    "nodemon": "^3.1.10"
+  }
+}
