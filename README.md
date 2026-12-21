@@ -1,200 +1,62 @@
-# Community Event Management System
+# EVENTLY – Community Event Management System
 
-A web application for managing community events, built with Next.js, TypeScript, and PostgreSQL.
+EVENTLY is a community event management application built with Next.js, TypeScript and an Express REST API backed by SQLite.
 
-## 📋 Assignment Requirements
+## Technologies
+- Next.js 16
+- React 19 and TypeScript
+- Tailwind CSS and shadcn/ui
+- Express.js and Node.js
+- SQLite
+- Vitest
 
-This project fulfills the CET254 Advanced Programming assignment requirements:
+## Prerequisites
+- Node.js 20 or later
+- pnpm
 
-- ✅ Web application with database integration
-- ✅ Object-Oriented Programming (OOP) principles
-- ✅ UML diagrams and documentation
-- ✅ Comprehensive testing
-- ✅ Design patterns implementation
+## Installation
 
-## 🏗️ Architecture
+    pnpm install
 
-### OOP Principles Demonstrated
+## Run the frontend
 
-1. **Inheritance**: Base classes (`BaseModel`, `User`) extended by specific implementations
-2. **Interfaces**: `IEntity`, `IValidatable`, `IManageable`, `IRegisterable`, `IFilterable`
-3. **Polymorphism**: Method overriding in child classes (e.g., `validate()`, `getPermissions()`)
-4. **Encapsulation**: Private fields with getters/setters
-5. **Abstraction**: Abstract base classes and interfaces
+First, start the backend API in a separate terminal (see `../API/README.md`).
 
-### Design Patterns
+Then run:
 
-- **Repository Pattern**: Data access layer separation
-- **Service Layer Pattern**: Business logic separation
-- **Factory Pattern**: Object creation (planned)
-- **Strategy Pattern**: Filtering and sorting (planned)
+    pnpm dev
 
-## 🗄️ Database Schema
+Open http://localhost:3000.
 
-### Tables
+## Tests
 
-1. **users** - User authentication and roles
-2. **participants** - Event participants (extends users)
-3. **events** - Community events
-4. **venues** - Event locations
-5. **activities** - Event activities (workshops, talks, games)
-6. **registrations** - Junction table (participants ↔ events)
-7. **event_activities** - Junction table (events ↔ activities)
+Run the client API integration tests:
 
-### Relationships
+    pnpm test
 
-- Users → Participants (one-to-one)
-- Events → Venues (many-to-one)
-- Events ↔ Participants (many-to-many via registrations)
-- Events ↔ Activities (many-to-many via event_activities)
+Run TypeScript checks:
 
-## 🚀 Getting Started
+    pnpm typecheck
 
-### Prerequisites
+Run linting:
 
-- Node.js 18+
-- pnpm (or npm/yarn)
-- Neon PostgreSQL account (or any PostgreSQL database)
+    pnpm lint
 
-### Installation
+## API connection
 
-1. Clone the repository
+The frontend communicates with the Express API at:
 
-```bash
-git clone <repository-url>
-cd communityevent_management_system
-```
+http://localhost:4000/api/events
 
-2. Install dependencies
+## Project structure
 
-```bash
-pnpm install
-```
+- `app/` – Next.js application routes and layout
+- `components/` – Event dashboard and UI components
+- `lib/api.ts` – API communication functions
+- `tests/` – Client API tests
+- `types/` – TypeScript types
 
-3. Set up environment variables
+## Author
+Awnish Mehta
 
-```bash
-cp .env.example .env
-```
-
-Edit `.env` and add your Neon database connection string:
-
-```env
-DATABASE_URL=postgresql://username:password@host/database?sslmode=require
-```
-
-4. Generate and push database schema
-
-```bash
-pnpm db:push
-```
-
-5. Run the development server
-
-```bash
-pnpm dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## 📁 Project Structure
-
-```
-/app                    # Next.js App Router
-  /api                  # API routes
-  /(admin)              # Admin dashboard
-  /(user)               # User interface
-
-/lib
-  /models               # OOP Classes (Event, User, Venue, etc.)
-  /interfaces           # TypeScript interfaces
-  /repositories         # Repository Pattern (data access)
-  /services             # Service Layer (business logic)
-  /exceptions           # Custom exception classes
-  /utils                # Helper functions
-
-/db
-  /schema.ts            # Drizzle ORM schema
-  /migrations           # Database migrations
-
-/components
-  /ui                   # shadcn/ui components
-```
-
-## 🎯 Features
-
-### Admin Features
-
-- ✅ Create and manage events
-- ✅ Manage participants
-- ✅ Manage venues
-- ✅ Manage activities
-- ✅ View all registrations
-- ✅ Event analytics
-
-### User Features
-
-- ✅ Browse upcoming events
-- ✅ Filter events by date, venue, activity
-- ✅ Register for events
-- ✅ View personal registrations
-- ✅ Cancel registrations
-
-## 🧪 Testing
-
-```bash
-# Run tests (to be implemented)
-pnpm test
-
-# Run type checking
-pnpm typecheck
-
-# Run linting
-pnpm lint
-```
-
-## 📊 Database Commands
-
-```bash
-# Generate migrations
-pnpm db:generate
-
-# Push schema to database
-pnpm db:push
-
-# Open Drizzle Studio (database GUI)
-pnpm db:studio
-```
-
-## 🛠️ Tech Stack
-
-- **Framework**: Next.js 16 (App Router)
-- **Language**: TypeScript
-- **Database**: PostgreSQL (Neon)
-- **ORM**: Drizzle ORM
-- **UI**: shadcn/ui + Tailwind CSS
-- **Authentication**: NextAuth.js (planned)
-
-## 📝 Custom Exceptions
-
-The project includes comprehensive error handling:
-
-- `ValidationException` - Input validation errors
-- `NotFoundException` - Resource not found
-- `DuplicateException` - Duplicate resource
-- `EventFullException` - Event capacity reached
-- `AlreadyRegisteredException` - Duplicate registration
-- `UnauthorizedException` - Authentication errors
-- `ForbiddenException` - Authorization errors
-- `DatabaseException` - Database errors
-
-## 👥 User Roles
-
-1. **Admin** - Full system access
-2. **User** - Can browse and register for events
-
-## 📄 License
-
-This project is for educational purposes (CET254 Assignment).
-# Community_Event_Management_System
-# Community_Event_Management
+CET252 Agile and DevOps – Portfolio Task B2
